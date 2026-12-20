@@ -16,6 +16,12 @@ const sequelize = new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, {
 const db = {};
 db.Sequelize = Sequelize;
 db.sequelize = sequelize;
-db.cars = require("./car.model.js")(sequelize, Sequelize);
+
+db.carCategory = require("./car-category.model.js")(sequelize, Sequelize);
+db.car = require("./car.model.js")(sequelize, Sequelize);
+db.pricelist = require("./pricelist.model.js")(sequelize, Sequelize);
+db.pricelistcar = require("./pricelist-car.model.js")(sequelize, Sequelize);
+db.sale = require("./sale.model.js")(sequelize, Sequelize);
+db.saleCar = require("./sale-car.model.js")(sequelize, Sequelize);
 
 module.exports = db;
