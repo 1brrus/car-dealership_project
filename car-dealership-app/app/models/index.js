@@ -20,7 +20,7 @@ db.sequelize = sequelize;
 db.carCategory = require("./car-category.model.js")(sequelize, Sequelize);
 db.car = require("./car.model.js")(sequelize, Sequelize);
 db.pricelist = require("./pricelist.model.js")(sequelize, Sequelize);
-db.pricelistcar = require("./pricelist-car.model.js")(sequelize, Sequelize);
+db.pricelistCar = require("./pricelist-car.model.js")(sequelize, Sequelize);
 db.sale = require("./sale.model.js")(sequelize, Sequelize);
 db.saleCar = require("./sale-car.model.js")(sequelize, Sequelize);
 

@@ -1,0 +1,13 @@
+$kind: http-request
+name: ""
+url: http://localhost:6868/api/carcategories
+method: POST
+body:
+  type: json
+  content: |
+    {
+      "name": "SUV",
+      "description": "Внедорожники",
+      "baseCategoryId": null
+    }
+order: 1000

@@ -8,6 +8,13 @@ app.use(cors({ origin: "http://localhost:8081" }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+require("./app/routes/car-category.routes.js")(app);
+require("./app/routes/car.routes.js")(app);
+require("./app/routes/pricelist.routes.js")(app);
+require("./app/routes/pricelist-car.routes.js")(app);
+require("./app/routes/sale.routes.js")(app);
+require("./app/routes/sale-car.routes.js")(app);
+
 const db = require("./app/models");
 db.sequelize
   .sync()
