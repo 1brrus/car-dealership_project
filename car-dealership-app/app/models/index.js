@@ -24,4 +24,6 @@ db.pricelistcar = require("./pricelist-car.model.js")(sequelize, Sequelize);
 db.sale = require("./sale.model.js")(sequelize, Sequelize);
 db.saleCar = require("./sale-car.model.js")(sequelize, Sequelize);
 
+require("./references.model.js")(db);
+
 module.exports = db;

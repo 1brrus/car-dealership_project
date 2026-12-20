@@ -5,7 +5,5 @@ module.exports = (sequelize, Sequelize) => {
         baseCategoryId: { type: Sequelize.INTEGER },
     });
 
-    CarCategory.belongsTo(CarCategory, { foreignKey: "baseCategoryId" });
-
     return CarCategory;
 };
