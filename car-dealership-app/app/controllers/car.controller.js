@@ -233,3 +233,26 @@ exports.getCarSales = (req, res) => {
             }),
         );
 };
+
+exports.findAllPaged = (req, res) => {
+  const page = parseInt(req.query.page, 10) || 1;
+  const size = parseInt(req.query.size, 10) || 10;
+  const offset = (page - 1) * size;
+
+  Car.findAndCountAll({
+    limit: size,
+    offset,
+    order: [["id", "ASC"]],
+  })
+    .then(({ count, rows }) => {
+      res.json({
+        totalItems: count,
+        totalPages: Math.ceil(count / size),
+        currentPage: page,
+        items: rows,
+      });
+    })
+    .catch((err) => {
+      res.status(500).json({ message: err.message || "Error fetching items." });
+    });
+};
