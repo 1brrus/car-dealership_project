@@ -1,3 +1,4 @@
+const { QueryTypes } = require("sequelize");
 const db = require("../models");
 const CarCategory = db.carCategory;
 const Op = db.Sequelize.Op;
@@ -108,6 +109,32 @@ exports.deleteAll = (req, res) => {
                 message:
                     err.message ||
                     "Some error occurred while removing all CarCategory.",
+            }),
+        );
+};
+
+exports.getSubcategories = (req, res) => {
+    const id = Number(req.params.id);
+
+    db.sequelize
+        .query(
+            `SELECT *
+       FROM carcategories
+       WHERE base_category_id = :id
+       ORDER BY id`,
+            {
+                model: CarCategory,
+                mapToModel: true,
+                replacements: { id },
+                type: QueryTypes.SELECT,
+            },
+        )
+        .then((rows) => res.send(rows))
+        .catch((err) =>
+            res.status(500).send({
+                message:
+                    err.message ||
+                    "Some error occurred while getting subcategories.",
             }),
         );
 };
